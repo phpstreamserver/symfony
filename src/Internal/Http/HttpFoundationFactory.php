@@ -89,7 +89,7 @@ final class HttpFoundationFactory
     {
         $contentType = Multipart::parseHeaderContent($request->getHeader('content-type'))[0];
 
-        if (!\in_array($request->getMethod(), ['POST', 'PUT', 'PATCH', 'DELETE'], true)) {
+        if (!\in_array($request->getMethod(), ['POST', 'PUT', 'PATCH', 'DELETE', 'QUERY'], true)) {
             $content = $request->getBody()->buffer();
             $parsedBody = [];
             $parsedFiles = [];
