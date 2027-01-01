@@ -37,14 +37,16 @@ final class HttpFoundationFactory
         \assert($serverAddress instanceof InternetAddress);
         \assert($remoteAddress instanceof InternetAddress);
 
+        $queryString = $uri->getQuery();
+
         $server['SERVER_NAME'] = $uri->getHost();
         $server['SERVER_ADDR'] = $serverAddress->getAddress();
         $server['SERVER_PORT'] = $uri->getPort() ?: ('https' === $uri->getScheme() ? 443 : 80);
+        $server['SERVER_PROTOCOL'] = 'HTTP/' . $request->getProtocolVersion();
         $server['REMOTE_ADDR'] = $remoteAddress->getAddress();
         $server['REMOTE_PORT'] = $remoteAddress->getPort();
         $server['REQUEST_URI'] = $uri->getPath();
         $server['REQUEST_METHOD'] = $request->getMethod();
-        $queryString = $uri->getQuery();
         $server['QUERY_STRING'] = $queryString;
 
         if ($queryString !== '') {
@@ -53,6 +55,10 @@ final class HttpFoundationFactory
 
         if ($uri->getScheme() === 'https') {
             $server['HTTPS'] = 'on';
+        }
+
+        if (null !== $authorization = $request->getHeader('authorization')) {
+            $server['HTTP_AUTHORIZATION'] = $authorization;
         }
 
         $query = [];
