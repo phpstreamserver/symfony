@@ -83,7 +83,15 @@ final class HttpFoundationFactory
             content: $content,
         );
 
-        $symfonyRequest->headers->add($request->getHeaders());
+        $headers = $request->getHeaders();
+        foreach ($headers as $name => $_) {
+            // Skip names with underscores, Symfony treats "_" as "-"
+            if (\str_contains((string) $name, '_')) {
+                unset($headers[$name]);
+            }
+        }
+
+        $symfonyRequest->headers->add($headers);
 
         return $symfonyRequest;
     }
