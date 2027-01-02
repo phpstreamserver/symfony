@@ -33,6 +33,7 @@ final class AmpHttpFactory
                 $source = $tempFile ?? $this->file;
                 $offset = $this->offset;
                 $length = $this->isSuccessful() ? $this->maxlen : 0;
+                /** @var positive-int $chunkSize */
                 $chunkSize = $this->chunkSize;
                 $delete = $this->deleteFileAfterSend;
                 $cleanup = static fn(): bool => $delete && !$source instanceof \SplTempFileObject && \is_file($path) && \unlink($path);

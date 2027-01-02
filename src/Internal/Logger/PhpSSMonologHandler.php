@@ -27,6 +27,7 @@ final class PhpSSMonologHandler extends AbstractHandler
      */
     private array $buffer = [];
     private string $callbackId = '';
+    /** @var Future<void>|null */
     private Future|null $lastDispatch = null;
 
     public function __construct(private readonly MessageBusInterface $bus)

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PHPStreamServer\Symfony\Internal;
 
 use PHPStreamServer\Core\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\Event\TerminateEvent;
 
@@ -13,10 +14,12 @@ use Symfony\Component\HttpKernel\Event\TerminateEvent;
  */
 final class ExceptionListener
 {
+    /** @var \WeakMap<Request, \Throwable> */
     private \WeakMap $map;
 
     public function __construct(private readonly ContainerInterface $workerContainer)
     {
+        /** @var \WeakMap<Request, \Throwable> */
         $this->map = new \WeakMap();
     }
 

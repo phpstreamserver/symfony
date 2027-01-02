@@ -17,6 +17,9 @@ use Symfony\Component\Runtime\RunnerInterface;
  */
 final readonly class ConsoleRunner implements RunnerInterface
 {
+    /**
+     * @param AppLoader<*> $appLoader
+     */
     public function __construct(private AppLoader $appLoader)
     {
     }

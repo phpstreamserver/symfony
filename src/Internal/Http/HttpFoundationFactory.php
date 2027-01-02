@@ -18,10 +18,12 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
  */
 final class HttpFoundationFactory
 {
+    /** @var \SplObjectStorage<AmpRequest, list<resource|string>> */
     private \SplObjectStorage $multipartResources;
 
     public function __construct()
     {
+        /** @var \SplObjectStorage<AmpRequest, list<resource|string>> */
         $this->multipartResources = new \SplObjectStorage();
     }
 

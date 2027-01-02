@@ -11,6 +11,7 @@ use PHPStreamServer\Core\Console\Options;
 use PHPStreamServer\Core\Server;
 use PHPStreamServer\Plugin\HttpServer\HttpServerPlugin;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Runtime\RunnerInterface;
 
 /**
@@ -20,6 +21,9 @@ final readonly class ServerRunner implements RunnerInterface
 {
     private Server $server;
 
+    /**
+     * @param AppLoader<KernelInterface> $appLoader
+     */
     public function __construct(private AppLoader $appLoader)
     {
     }
